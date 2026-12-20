@@ -178,6 +178,7 @@
       <button data-tab="phrases" class="active">자주 쓰는 문장</button>
       <button data-tab="soften">부드럽게 말하기</button>
       <button data-tab="vocab">내 분야 단어</button>
+      <button data-tab="office">회사 대화·농담</button>
       <button data-tab="starred">★ 즐겨찾기</button>
       <button data-tab="script">발표 원고</button>
     </div>
@@ -193,6 +194,7 @@
     <section class="panel active" id="panel-phrases"></section>
     <section class="panel" id="panel-soften"></section>
     <section class="panel" id="panel-vocab"></section>
+    <section class="panel" id="panel-office"></section>
     <section class="panel" id="panel-starred"></section>
     <section class="panel" id="panel-script">
       <div class="group">
@@ -724,6 +726,73 @@ const VOCAB_BASE = [
   ]},
 ];
 
+// 회사에서 자주 쓰는 말: 업무 중 가볍게 주고받는 말과 농담
+const OFFICE = [
+  { title: "출근·아침 인사", sub: "Morning small talk", items: [
+    { en: "Morning! Did you have a good weekend?", ko: "좋은 아침이에요! 주말 잘 보내셨어요?", note: "월요일 아침 단골 인사" },
+    { en: "How's it going?", ko: "요즘 어때요?" },
+    { en: "Not bad. Busy as usual.", ko: "나쁘지 않아요. 늘 그렇듯 바빠요." },
+    { en: "The traffic was terrible this morning.", ko: "오늘 아침에 차가 엄청 막혔어요." },
+    { en: "It's freezing today, isn't it?", ko: "오늘 진짜 춥죠?", note: "날씨 얘기는 어느 나라에서나 무난한 시작" },
+    { en: "Finally Friday! Any plans for the weekend?", ko: "드디어 금요일이네요! 주말에 계획 있어요?" },
+    { en: "Have a good evening! See you tomorrow.", ko: "수고하셨어요! 내일 봬요.", note: "퇴근할 때 인사 · 영어에는 '수고하셨어요'와 딱 맞는 말이 없어서 이렇게 말해요" },
+  ]},
+  { title: "업무 중 짧게 주고받는 말", sub: "Quick talk at work", items: [
+    { en: "Do you have a minute?", ko: "잠깐 시간 괜찮으세요?" },
+    { en: "Quick question.", ko: "잠깐 하나만 물어볼게요." },
+    { en: "Can you take a look at this?", ko: "이거 좀 봐줄 수 있어요?" },
+    { en: "Got it. I'm on it.", ko: "알겠어요, 바로 할게요." },
+    { en: "No rush.", ko: "급한 거 아니에요." },
+    { en: "Let me check and get back to you.", ko: "확인하고 다시 알려드릴게요." },
+    { en: "Let me know if you need anything.", ko: "필요한 거 있으면 말해요." },
+    { en: "Sorry, I'm swamped today.", ko: "미안해요, 오늘 일이 너무 많아서요.", note: "swamped = 일에 파묻힌" },
+    { en: "Thanks, you're a lifesaver!", ko: "고마워요, 덕분에 살았어요!" },
+  ]},
+  { title: "회의 전후 가벼운 말", sub: "Before & after meetings", items: [
+    { en: "Is this meeting still on?", ko: "이 회의 그대로 하는 거죠?" },
+    { en: "Sorry I'm late. My last meeting ran over.", ko: "늦어서 미안해요, 앞 회의가 길어졌어요." },
+    { en: "You're on mute.", ko: "음소거 되어 있어요.", note: "온라인 회의 단골 멘트" },
+    { en: "That was a really productive meeting.", ko: "오늘 회의 알찼네요." },
+    { en: "Let's grab a coffee and keep talking.", ko: "커피 한잔하면서 계속 얘기해요." },
+    { en: "I'll send the minutes later.", ko: "회의록은 이따 보내드릴게요." },
+  ]},
+  { title: "점심·커피·퇴근", sub: "Lunch, coffee & going home", items: [
+    { en: "Want to grab lunch together?", ko: "점심 같이 먹을래요?" },
+    { en: "What do you feel like eating?", ko: "뭐 먹고 싶어요?" },
+    { en: "Anything is fine with me.", ko: "저는 아무거나 좋아요." },
+    { en: "Coffee break?", ko: "커피 한잔할래요?" },
+    { en: "It's on me today.", ko: "오늘은 제가 살게요." },
+    { en: "Are you heading home?", ko: "퇴근하세요?" },
+    { en: "Let's call it a day.", ko: "오늘은 여기까지 해요." },
+  ]},
+  { title: "칭찬·응원·감사", sub: "Compliments & encouragement", items: [
+    { en: "Great job on the presentation!", ko: "발표 정말 잘했어요!" },
+    { en: "You nailed it!", ko: "완벽했어요!" },
+    { en: "Good luck today! You've got this.", ko: "오늘 잘하세요! 할 수 있어요.", note: "발표 앞둔 동료에게" },
+    { en: "Thanks for your help today.", ko: "오늘 도와줘서 고마워요." },
+    { en: "I owe you one.", ko: "신세 졌어요, 다음에 갚을게요." },
+    { en: "Hang in there. It's almost Friday.", ko: "조금만 버텨요, 곧 금요일이에요." },
+  ]},
+  { title: "가벼운 농담", sub: "Office jokes · 분위기 풀기", items: [
+    { en: "My brain doesn't start working until my first coffee.", ko: "커피 마시기 전엔 제 뇌가 아직 출근 안 했어요.", note: "아침에 멍할 때" },
+    { en: "Monday again? Didn't we just have one last week?", ko: "또 월요일이에요? 지난주에도 있었던 것 같은데." },
+    { en: "Is it Friday yet?", ko: "아직 금요일 아니에요?", note: "월요일·화요일에 하면 더 웃겨요" },
+    { en: "This meeting could have been an email.", ko: "이 회의, 이메일 한 통이면 됐을 것 같은데요.", note: "친한 동료끼리만, 회의 끝나고 조용히" },
+    { en: "I think the printer hates me.", ko: "프린터가 저를 싫어하나 봐요." },
+    { en: "Have you tried turning it off and on again?", ko: "껐다 켜봤어요?", note: "IT·자동화 업계 국민 농담. 장비가 이상할 때" },
+    { en: "It worked fine in the test!", ko: "테스트할 땐 잘 됐는데요!", note: "현장에서 문제 생겼을 때 엔지니어끼리 공감 농담" },
+    { en: "My PLC is more reliable than my alarm clock.", ko: "제 PLC가 제 알람시계보다 더 믿음직해요.", note: "지각했을 때 · 우리 업계 농담" },
+    { en: "I'll answer that after lunch. My brain is on its lunch break.", ko: "그 질문은 점심 먹고 답할게요. 지금 뇌가 점심시간이라서요.", note: "점심 직전 회의에서" },
+  ]},
+  { title: "농담에 반응하기", sub: "Reacting & laughing along", items: [
+    { en: "Haha, good one!", ko: "하하, 그거 웃기네요!" },
+    { en: "Tell me about it!", ko: "그러니까요! (완전 공감)" },
+    { en: "Seriously? No way!", ko: "진짜요? 말도 안 돼!" },
+    { en: "I'm just kidding.", ko: "농담이에요.", note: "내 농담이 안 통했을 때" },
+    { en: "You made my day.", ko: "덕분에 오늘 기분 좋아졌어요." },
+  ]},
+];
+
 /* ───────────── 저장소 (이 브라우저에만) ───────────── */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -787,10 +856,11 @@ function vocabHTML() {
 function render() {
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
+  document.getElementById('panel-office').innerHTML = groupsHTML(OFFICE);
 
   document.getElementById('panel-vocab').innerHTML = vocabHTML();
 
-  const all = [...PHRASES, ...SOFTEN, ...VOCAB_BASE].flatMap(g => g.items);
+  const all = [...PHRASES, ...SOFTEN, ...OFFICE, ...VOCAB_BASE].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
   document.getElementById('panel-starred').innerHTML = groupsHTML([{ title: '즐겨찾기', sub: '발표 전에 빠르게 훑어보기', items: starredItems, empty: '☆를 눌러 자주 볼 문장을 모아두세요.' }]);
 
