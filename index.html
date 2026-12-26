@@ -178,6 +178,7 @@
       <button data-tab="phrases" class="active">자주 쓰는 문장</button>
       <button data-tab="soften">부드럽게 말하기</button>
       <button data-tab="vocab">내 분야 단어</button>
+      <button data-tab="calls">컨퍼런스콜</button>
       <button data-tab="office">회사 대화·농담</button>
       <button data-tab="starred">★ 즐겨찾기</button>
       <button data-tab="script">발표 원고</button>
@@ -194,6 +195,7 @@
     <section class="panel active" id="panel-phrases"></section>
     <section class="panel" id="panel-soften"></section>
     <section class="panel" id="panel-vocab"></section>
+    <section class="panel" id="panel-calls"></section>
     <section class="panel" id="panel-office"></section>
     <section class="panel" id="panel-starred"></section>
     <section class="panel" id="panel-script">
@@ -726,6 +728,121 @@ const VOCAB_BASE = [
   ]},
 ];
 
+// 컨퍼런스콜: 온라인·전화 회의에서 상황별로 바로 꺼내 쓰는 문장
+const CALLS = [
+  { title: "1. 인사 & 회의 시작", sub: "Greeting & opening", items: [
+    { en: "Hello everyone, thanks for joining today's call.", ko: "여러분 안녕하세요, 오늘 콜에 참석해 주셔서 감사합니다." },
+    { en: "This is ___ from Phoenix Contact Korea.", ko: "피닉스컨택트 코리아의 ___입니다.", note: "콜에서는 I'm보다 This is ___로 시작하는 경우가 많아요" },
+    { en: "Who just joined?", ko: "방금 누가 들어오셨나요?", note: "입장 알림 소리가 났을 때" },
+    { en: "Are we all here, or is anyone still missing?", ko: "다 오셨나요, 아니면 아직 안 오신 분 있나요?" },
+    { en: "Mr. Kim will join us a few minutes late.", ko: "김 매니저님은 몇 분 늦게 들어오십니다.", note: "성만 바꿔서 쓰세요 (여성은 Ms.)" },
+    { en: "Let's start with short introductions.", ko: "간단한 자기소개부터 시작하죠." },
+    { en: "The goal of today's call is to ___.", ko: "오늘 콜의 목표는 ___입니다." },
+    { en: "We have three topics on the agenda today.", ko: "오늘 안건은 세 가지입니다." },
+    { en: "We have 30 minutes, so let's get right into it.", ko: "30분밖에 없으니 바로 본론으로 들어가겠습니다." },
+    { en: "Is it okay if I record this call?", ko: "이 콜을 녹화해도 괜찮을까요?", note: "녹화 전에 꼭 먼저 물어보기" },
+    { en: "Who can take the minutes today?", ko: "오늘 회의록은 누가 맡아 주실 수 있나요?" },
+  ]},
+  { title: "2. 소리·화면·연결 문제", sub: "Sound, screen & connection", items: [
+    { en: "Can you hear me now?", ko: "이제 제 목소리 들리세요?" },
+    { en: "I can hear you loud and clear.", ko: "아주 또렷하게 잘 들립니다." },
+    { en: "You're breaking up a little.", ko: "소리가 조금 끊겨요." },
+    { en: "There's an echo on the line.", ko: "소리가 울려요." },
+    { en: "Could you speak a little louder, please?", ko: "조금만 더 크게 말씀해 주시겠어요?" },
+    { en: "Could you mute your microphone when you're not speaking?", ko: "말씀 안 하실 때는 마이크를 꺼 주시겠어요?" },
+    { en: "Sorry, I was on mute.", ko: "죄송해요, 음소거 상태였네요." },
+    { en: "Let me share my screen.", ko: "제 화면을 공유하겠습니다." },
+    { en: "Can you see the slides now?", ko: "이제 슬라이드 보이세요?" },
+    { en: "Your screen seems to be frozen.", ko: "화면이 멈춘 것 같아요." },
+    { en: "My connection is unstable. I'll drop off and rejoin.", ko: "연결이 불안정해서 나갔다가 다시 들어올게요." },
+    { en: "Sorry, I got disconnected. What did I miss?", ko: "죄송해요, 연결이 끊겼었어요. 제가 놓친 내용이 뭐죠?" },
+  ]},
+  { title: "3. 진행 & 전환", sub: "Leading & moving on", items: [
+    { en: "Let's start with the first topic.", ko: "첫 번째 안건부터 시작하겠습니다." },
+    { en: "I'll hand it over to you, ___.", ko: "___님께 넘기겠습니다.", note: "발언권을 넘길 때" },
+    { en: "Could you give us a quick update on ___?", ko: "___ 진행 상황을 간단히 공유해 주시겠어요?" },
+    { en: "If there are no more comments, let's go to the next item.", ko: "더 의견 없으시면 다음 안건으로 넘어가겠습니다." },
+    { en: "Let's come back to this at the end.", ko: "이 건은 마지막에 다시 얘기하죠." },
+    { en: "I think we're getting off topic.", ko: "얘기가 주제에서 조금 벗어난 것 같습니다." },
+    { en: "Let's discuss the details in a separate call.", ko: "자세한 내용은 따로 콜을 잡아서 얘기하죠.", note: "take it offline(따로 얘기하다)도 같은 상황에서 자주 들려요" },
+    { en: "Sorry to interrupt, but may I add something?", ko: "말씀 중에 죄송하지만, 하나 덧붙여도 될까요?" },
+    { en: "Please go ahead.", ko: "먼저 말씀하세요.", note: "두 사람이 동시에 말했을 때" },
+    { en: "We have about ten minutes left.", ko: "10분 정도 남았습니다." },
+  ]},
+  { title: "4. 의견 제시", sub: "Giving your opinion", items: [
+    { en: "In my opinion, ___.", ko: "제 생각에는 ___." },
+    { en: "From a technical point of view, ___.", ko: "기술적인 관점에서 보면 ___.", note: "technical 자리에 sales, customer 등을 넣어도 돼요" },
+    { en: "Based on our experience in Korea, ___.", ko: "한국에서의 경험으로 보면 ___.", note: "본사·해외 지사와 얘기할 때 유용해요" },
+    { en: "I'd suggest that we ___.", ko: "___하는 것을 제안드립니다." },
+    { en: "How about ___?", ko: "___은 어떨까요?" },
+    { en: "One option would be to ___.", ko: "한 가지 방법은 ___하는 것입니다." },
+    { en: "I think the main issue is ___.", ko: "가장 큰 문제는 ___인 것 같습니다." },
+    { en: "The customer's main concern is the price.", ko: "고객이 가장 걱정하는 부분은 가격입니다.", note: "price 자리에 delivery time, quality 등을 넣어 연습해 보세요" },
+    { en: "What do you think about this?", ko: "이 부분 어떻게 생각하세요?" },
+    { en: "I'd like to hear your view, ___.", ko: "___님 의견을 듣고 싶습니다.", note: "조용한 참석자에게 말을 걸 때" },
+  ]},
+  { title: "5. 동의 & 반대", sub: "Agreeing & disagreeing", items: [
+    { en: "I completely agree.", ko: "전적으로 동의합니다." },
+    { en: "That makes sense.", ko: "일리가 있네요." },
+    { en: "That works for us.", ko: "저희는 그렇게 해도 좋습니다." },
+    { en: "I agree in general, but ___.", ko: "전반적으로는 동의하지만, ___." },
+    { en: "I understand your point, but I have a slightly different view.", ko: "무슨 말씀인지는 알겠지만, 저는 조금 다르게 봅니다.", note: "부드럽게 반대할 때" },
+    { en: "I'm not sure that would work for our market.", ko: "저희 시장에는 맞을지 잘 모르겠습니다.", note: "No라고 바로 말하지 않고 돌려 말하기" },
+    { en: "I have one concern about this.", ko: "한 가지 걱정되는 점이 있습니다." },
+    { en: "I'm afraid we can't do that.", ko: "죄송하지만 그건 어렵습니다." },
+    { en: "Could we find a middle ground?", ko: "중간 지점을 찾을 수 있을까요?" },
+    { en: "Does everyone agree with this?", ko: "모두 동의하시나요?" },
+  ]},
+  { title: "6. 질문 & 확인", sub: "Asking & checking", items: [
+    { en: "Sorry, I didn't catch that.", ko: "죄송해요, 잘 못 들었습니다." },
+    { en: "Could you say that again, a bit more slowly?", ko: "조금만 천천히 다시 말씀해 주시겠어요?" },
+    { en: "What do you mean by ___?", ko: "___이 무슨 뜻인가요?" },
+    { en: "Let me check if I understood correctly.", ko: "제가 맞게 이해했는지 확인할게요." },
+    { en: "So you're saying that ___, right?", ko: "그러니까 ___라는 말씀이시죠?" },
+    { en: "Could you explain that in more detail?", ko: "좀 더 자세히 설명해 주시겠어요?" },
+    { en: "Could you type that in the chat?", ko: "채팅창에 적어 주시겠어요?", note: "숫자, 이름, 품번을 못 알아들었을 때 좋아요" },
+    { en: "Who is responsible for this?", ko: "이 건은 누가 담당하시나요?" },
+    { en: "What's the current status?", ko: "현재 상황이 어떤가요?" },
+    { en: "Is that clear for everyone?", ko: "모두 이해되셨나요?" },
+  ]},
+  { title: "7. 일정 & 납기 조율", sub: "Schedules & deadlines", items: [
+    { en: "When do you need this by?", ko: "언제까지 필요하세요?" },
+    { en: "Can you send it by Friday?", ko: "금요일까지 보내주실 수 있나요?" },
+    { en: "What's the current lead time?", ko: "현재 납기가 얼마나 걸리나요?", note: "lead time = 주문부터 납품까지 걸리는 시간" },
+    { en: "Is there any way to speed up the delivery?", ko: "납기를 앞당길 방법이 있을까요?" },
+    { en: "The customer is waiting for our answer.", ko: "고객이 저희 답변을 기다리고 있습니다." },
+    { en: "We're on schedule.", ko: "일정대로 진행되고 있습니다." },
+    { en: "We're about one week behind schedule.", ko: "일정보다 일주일 정도 늦어지고 있습니다." },
+    { en: "We need a little more time.", ko: "시간이 조금 더 필요합니다." },
+    { en: "Does next Tuesday at 4 p.m. Korean time work for you?", ko: "다음 주 화요일 한국 시간 오후 4시 괜찮으세요?", note: "시차가 있으니 어느 나라 시간인지 꼭 말하기" },
+    { en: "Could we move the call to another day?", ko: "콜을 다른 날로 옮길 수 있을까요?" },
+  ]},
+  { title: "8. 곤란한 상황 대응", sub: "Handling difficult moments", items: [
+    { en: "I can't answer that right now, but I'll find out.", ko: "지금 바로 답드리긴 어렵지만 알아보겠습니다." },
+    { en: "I need to check this with my team first.", ko: "먼저 팀과 확인해 봐야 합니다.", note: "그 자리에서 바로 약속하기 어려울 때" },
+    { en: "I'll get back to you by tomorrow.", ko: "내일까지 답변드리겠습니다." },
+    { en: "We're sorry for the inconvenience.", ko: "불편을 드려 죄송합니다." },
+    { en: "We're looking into the cause.", ko: "원인을 확인하고 있습니다." },
+    { en: "We need support from the headquarters.", ko: "본사의 지원이 필요합니다." },
+    { en: "This is urgent for our customer.", ko: "고객 쪽에서 급한 건입니다." },
+    { en: "Let's focus on the solution.", ko: "해결 방법에 집중합시다." },
+    { en: "Could you give me a moment to find the file?", ko: "파일 찾을 동안 잠시만 기다려 주시겠어요?" },
+    { en: "Sorry, I have to drop off for another meeting.", ko: "죄송하지만 다른 회의가 있어서 먼저 나가야 합니다.", note: "drop off = 콜에서 나가다" },
+  ]},
+  { title: "9. 정리 & 마무리", sub: "Wrapping up", items: [
+    { en: "Let me summarize what we agreed on.", ko: "합의한 내용을 정리하겠습니다." },
+    { en: "The next steps are ___.", ko: "다음 단계는 ___입니다." },
+    { en: "___ will take care of this by next week.", ko: "이 건은 ___님이 다음 주까지 처리하겠습니다.", note: "누가, 언제까지 할지 말로 확인하기" },
+    { en: "Did I miss anything?", ko: "제가 빠뜨린 게 있나요?", note: "정리한 다음에 한마디" },
+    { en: "Is there anything else you'd like to discuss?", ko: "더 논의하고 싶은 내용 있으신가요?" },
+    { en: "I'll send a summary by email after the call.", ko: "콜 끝나고 요약해서 이메일로 보내드리겠습니다." },
+    { en: "Let's have a follow-up call next week.", ko: "다음 주에 후속 콜을 하시죠." },
+    { en: "I'll send out the invitation.", ko: "제가 회의 초대를 보내겠습니다." },
+    { en: "Let's end here and give everyone a few minutes back.", ko: "오늘은 조금 일찍 끝내겠습니다.", note: "예정보다 일찍 끝날 때" },
+    { en: "Thank you all for your time. Have a great day!", ko: "모두 시간 내주셔서 감사합니다. 좋은 하루 보내세요!" },
+  ]},
+];
+
 // 회사에서 자주 쓰는 말: 업무 중 가볍게 주고받는 말과 농담
 const OFFICE = [
   { title: "출근·아침 인사", sub: "Morning small talk", items: [
@@ -853,14 +970,25 @@ function vocabHTML() {
   </div>`).join('');
 }
 
+// 컨퍼런스콜: 맨 위 목차 + 상황별 묶음. 새 묶음은 CALLS에 넣으면 목차에 자동으로 들어감.
+function callsHTML() {
+  const total = CALLS.reduce((n, g) => n + g.items.length, 0);
+  return `<div class="vindex" id="cindex"><div class="vindex-head">컨퍼런스콜 구문 <small>${total}개 · 누르면 바로 이동</small></div>
+    <div class="vindex-chips">${CALLS.map((g, i) => `<a class="chip" href="#cg-${i}" data-jump="cg-${i}">${esc(g.title)} <b>${g.items.length}</b></a>`).join('')}</div>
+  </div>` + CALLS.map((g, i) => `<div class="group" id="cg-${i}"><h2>${esc(g.title)} <small>${esc(g.sub || '')}</small><a class="totop" href="#cindex" data-jump="cindex">↑ 목차</a></h2>
+    ${g.items.map(it => cardHTML(it)).join('')}
+  </div>`).join('');
+}
+
 function render() {
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
+  document.getElementById('panel-calls').innerHTML = callsHTML();
   document.getElementById('panel-office').innerHTML = groupsHTML(OFFICE);
 
   document.getElementById('panel-vocab').innerHTML = vocabHTML();
 
-  const all = [...PHRASES, ...SOFTEN, ...OFFICE, ...VOCAB_BASE].flatMap(g => g.items);
+  const all = [...PHRASES, ...SOFTEN, ...CALLS, ...OFFICE, ...VOCAB_BASE].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
   document.getElementById('panel-starred').innerHTML = groupsHTML([{ title: '즐겨찾기', sub: '발표 전에 빠르게 훑어보기', items: starredItems, empty: '☆를 눌러 자주 볼 문장을 모아두세요.' }]);
 
