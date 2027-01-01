@@ -106,6 +106,7 @@
     .card .body { flex: 1; min-width: 0; }
     .en { color: var(--text-strong); font-size: 1.05rem; font-weight: 600; }
     .ko { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+    .src { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
     .note { color: var(--accent); font-size: 0.85rem; margin-top: 4px; }
     .actions { display: flex; gap: 4px; flex: 0 0 auto; }
     .iconbtn {
@@ -180,6 +181,7 @@
       <button data-tab="vocab">내 분야 단어</button>
       <button data-tab="calls">컨퍼런스콜</button>
       <button data-tab="office">회사 대화·농담</button>
+      <button data-tab="quotes">드라마·영화 명대사</button>
       <button data-tab="starred">★ 즐겨찾기</button>
       <button data-tab="script">발표 원고</button>
     </div>
@@ -197,6 +199,7 @@
     <section class="panel" id="panel-vocab"></section>
     <section class="panel" id="panel-calls"></section>
     <section class="panel" id="panel-office"></section>
+    <section class="panel" id="panel-quotes"></section>
     <section class="panel" id="panel-starred"></section>
     <section class="panel" id="panel-script">
       <div class="group">
@@ -910,6 +913,42 @@ const OFFICE = [
   ]},
 ];
 
+// 드라마·영화 명대사: 영어권 작품의 원래 대사. 새 대사는 src(작품·연도·인물)와 함께 넣기.
+const QUOTES = [
+  { title: "도전과 용기", sub: "Courage", items: [
+    { en: "Do. Or do not. There is no try.", ko: "하거나, 하지 않거나 둘 중 하나다. 해 보는 것은 없다.", src: "영화 스타워즈: 제국의 역습 (1980) · 요다", w: [["try", "시도"]] },
+    { en: "Carpe diem. Seize the day, boys. Make your lives extraordinary.", ko: "카르페 디엠. 오늘을 붙잡아라. 너희의 삶을 특별하게 만들어라.", src: "영화 죽은 시인의 사회 (1989) · 키팅 선생님", note: "Carpe diem은 '오늘을 붙잡아라'라는 라틴어예요", w: [["seize", "붙잡다"], ["extraordinary", "특별한, 비범한"]] },
+    { en: "Just keep swimming.", ko: "그냥 계속 헤엄쳐.", src: "영화 니모를 찾아서 (2003) · 도리", note: "keep + -ing = 계속 ~하다. 예: Just keep trying.", w: [["keep -ing", "계속 ~하다"]] },
+    { en: "Don't ever let somebody tell you you can't do something.", ko: "누구도 너에게 '넌 못 해'라고 말하게 두지 마.", src: "영화 행복을 찾아서 (2006) · 크리스 가드너", w: [["let", "~하게 두다"], ["somebody", "누군가"]] },
+    { en: "To infinity and beyond!", ko: "무한한 공간 저 너머로!", src: "영화 토이 스토리 (1995) · 버즈", w: [["infinity", "무한"], ["beyond", "그 너머"]] },
+    { en: "Taking on a challenge is a lot like riding a horse, isn't it?", ko: "도전을 받아들이는 건 말 타는 것과 참 비슷하죠?", src: "드라마 테드 래소 (2020~) · 테드", note: "이어지는 말: 하면서 편하다면 아마 잘못하고 있는 거라는 뜻이에요", w: [["take on", "맡다, 받아들이다"], ["challenge", "도전"], ["ride", "타다"]] },
+  ]},
+  { title: "삶에 대하여", sub: "Life", items: [
+    { en: "My mama always said life was like a box of chocolates. You never know what you're gonna get.", ko: "엄마는 늘 인생은 초콜릿 상자 같다고 하셨어요. 무엇을 집을지 절대 알 수 없으니까요.", src: "영화 포레스트 검프 (1994) · 포레스트", note: "흔히 Life is like ~로 잘못 인용돼요. 영화에서는 was예요", w: [["gonna", "going to의 말하기 형태"]] },
+    { en: "After all, tomorrow is another day!", ko: "어쨌든 내일은 또 다른 날이니까!", src: "영화 바람과 함께 사라지다 (1939) · 스칼렛", note: "힘든 하루 끝에 쓰기 좋아요", w: [["after all", "어쨌든, 결국"]] },
+    { en: "Get busy living, or get busy dying.", ko: "바쁘게 살든가, 바쁘게 죽어 가든가.", src: "영화 쇼생크 탈출 (1994) · 앤디", w: [["get busy -ing", "~하느라 바빠지다"]] },
+    { en: "There's no place like home.", ko: "집만 한 곳은 없어.", src: "영화 오즈의 마법사 (1939) · 도로시", note: "출장 다녀와서 쓰기 좋아요", w: [["no ~ like", "~만 한 것은 없다"]] },
+    { en: "It's not who I am underneath, but what I do that defines me.", ko: "나를 정의하는 건 내 속마음이 아니라 내가 하는 행동이다.", src: "영화 배트맨 비긴즈 (2005) · 배트맨", note: "not A but B = A가 아니라 B", w: [["underneath", "속에, 아래에"], ["define", "정의하다"]] },
+    { en: "Be a goldfish.", ko: "금붕어가 되세요.", src: "드라마 테드 래소 (2020~) · 테드", note: "금붕어는 기억이 10초뿐이니, 실수는 빨리 잊으라는 응원이에요", w: [["goldfish", "금붕어"]] },
+  ]},
+  { title: "회사에서도 통하는 대사", sub: "Useful at work", items: [
+    { en: "Houston, we have a problem.", ko: "휴스턴, 문제가 생겼다.", src: "영화 아폴로 13 (1995) · 짐 러블", note: "문제가 생겼을 때 가볍게 꺼내기 좋은 말" },
+    { en: "You're gonna need a bigger boat.", ko: "더 큰 배가 필요하겠는데요.", src: "영화 죠스 (1975) · 브로디", note: "일이 생각보다 클 때 농담으로 써요" },
+    { en: "Show me the money!", ko: "돈을 보여 줘!", src: "영화 제리 맥과이어 (1996) · 로드" },
+    { en: "I'm gonna make him an offer he can't refuse.", ko: "그가 거절할 수 없는 제안을 하겠다.", src: "영화 대부 (1972) · 비토 코를레오네", note: "원래는 협박의 뜻이라 고객에게는 쓰지 마세요", w: [["offer", "제안"], ["refuse", "거절하다"]] },
+    { en: "Keep your friends close, but your enemies closer.", ko: "친구는 가까이, 적은 더 가까이 두어라.", src: "영화 대부 2 (1974) · 마이클", w: [["close", "가까이"], ["enemy", "적"]] },
+    { en: "With great power comes great responsibility.", ko: "큰 힘에는 큰 책임이 따른다.", src: "영화 스파이더맨 (2002) · 벤 삼촌", w: [["responsibility", "책임"]] },
+    { en: "If you build it, he will come.", ko: "그것을 지으면 그가 올 것이다.", src: "영화 꿈의 구장 (1989) · 목소리", note: "흔히 they will come으로 잘못 인용돼요. 영화에서는 he예요" },
+  ]},
+  { title: "짧고 유명한 한마디", sub: "Short & famous", items: [
+    { en: "I'll be back.", ko: "다시 돌아오겠다.", src: "영화 터미네이터 (1984) · 터미네이터", note: "잠깐 자리 비울 때 농담으로도 써요" },
+    { en: "Well, nobody's perfect.", ko: "뭐, 완벽한 사람은 없으니까요.", src: "영화 뜨거운 것이 좋아 (1959) · 오스굿", note: "누가 실수했을 때 부드럽게 넘기는 말" },
+    { en: "May the Force be with you.", ko: "포스가 함께하기를.", src: "영화 스타워즈 (1977) · 한 솔로", note: "행운을 빌 때 농담처럼 써요", w: [["may ~", "~하기를 (기원)"]] },
+    { en: "Winter is coming.", ko: "겨울이 오고 있다.", src: "드라마 왕좌의 게임 (2011~2019) · 스타크 가문", note: "어려운 시기에 대비하라는 뜻" },
+    { en: "When you play the game of thrones, you win or you die.", ko: "왕좌의 게임에서는 이기거나 죽거나 둘 중 하나다.", src: "드라마 왕좌의 게임 (2011~2019) · 세르세이", w: [["throne", "왕좌"]] },
+  ]},
+];
+
 /* ───────────── 저장소 (이 브라우저에만) ───────────── */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -927,9 +966,10 @@ function cardHTML(it, opts = {}) {
   const main = it.from
     ? `<div class="pair"><div class="from">${esc(it.from)}</div><div class="arrow">→</div><div class="en">${esc(it.en)}</div></div>`
     : `<div class="en">${esc(it.en)}</div>`;
-  return `<div class="card" data-search="${esc((it.en + ' ' + it.ko + ' ' + (it.from||'') + ' ' + (it.note||'')).toLowerCase())}">
+  return `<div class="card" data-search="${esc((it.en + ' ' + it.ko + ' ' + (it.from||'') + ' ' + (it.src||'') + ' ' + (it.note||'')).toLowerCase())}">
     <div class="body">${main}
       <div class="ko">${esc(it.ko)}</div>
+      ${it.src ? `<div class="src">🎬 ${esc(it.src)}</div>` : ''}
       ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
       ${it.w ? `<div class="ex-w">${it.w.map(x => `<span class="wd"><b>${esc(x[0])}</b> ${esc(x[1])}</span>`).join('')}</div>` : ''}
     </div>
@@ -980,15 +1020,26 @@ function callsHTML() {
   </div>`).join('');
 }
 
+// 드라마·영화 명대사: 맨 위 목차 + 주제별 묶음. 새 묶음은 QUOTES에 넣으면 목차에 자동으로 들어감.
+function quotesHTML() {
+  const total = QUOTES.reduce((n, g) => n + g.items.length, 0);
+  return `<div class="vindex" id="qindex"><div class="vindex-head">드라마·영화 명대사 <small>${total}개 · 누르면 바로 이동</small></div>
+    <div class="vindex-chips">${QUOTES.map((g, i) => `<a class="chip" href="#qg-${i}" data-jump="qg-${i}">${esc(g.title)} <b>${g.items.length}</b></a>`).join('')}</div>
+  </div>` + QUOTES.map((g, i) => `<div class="group" id="qg-${i}"><h2>${esc(g.title)} <small>${esc(g.sub || '')}</small><a class="totop" href="#qindex" data-jump="qindex">↑ 목차</a></h2>
+    ${g.items.map(it => cardHTML(it)).join('')}
+  </div>`).join('');
+}
+
 function render() {
   document.getElementById('panel-phrases').innerHTML = groupsHTML(PHRASES);
   document.getElementById('panel-soften').innerHTML = groupsHTML(SOFTEN);
   document.getElementById('panel-calls').innerHTML = callsHTML();
   document.getElementById('panel-office').innerHTML = groupsHTML(OFFICE);
+  document.getElementById('panel-quotes').innerHTML = quotesHTML();
 
   document.getElementById('panel-vocab').innerHTML = vocabHTML();
 
-  const all = [...PHRASES, ...SOFTEN, ...CALLS, ...OFFICE, ...VOCAB_BASE].flatMap(g => g.items);
+  const all = [...PHRASES, ...SOFTEN, ...CALLS, ...OFFICE, ...QUOTES, ...VOCAB_BASE].flatMap(g => g.items);
   const starredItems = all.filter((it, i, arr) => stars.has(keyOf(it)) && arr.findIndex(x => keyOf(x) === keyOf(it)) === i);
   document.getElementById('panel-starred').innerHTML = groupsHTML([{ title: '즐겨찾기', sub: '발표 전에 빠르게 훑어보기', items: starredItems, empty: '☆를 눌러 자주 볼 문장을 모아두세요.' }]);
 
